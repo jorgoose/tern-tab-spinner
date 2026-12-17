@@ -17,7 +17,7 @@ tern.css("spinner", [[
     box-sizing: border-box;
     padding: 2px;
     border-radius: 6px;
-    background-image: perimeter-gradient(6px, 0, transparent 0%, transparent 55%, var(--tab-spinner-color, #a4459a) 90%, var(--tab-spinner-color, #a4459a) 100%);
+    background-image: perimeter-gradient(6px, 0, transparent 0%, transparent 55%, var(--tab-spinner-color, var(--accent)) 90%, var(--tab-spinner-color, var(--accent)) 100%);
     mask-image: linear-gradient(white, white), linear-gradient(white, white);
     mask-clip: content-box, border-box;
     mask-composite: exclude;
@@ -27,10 +27,10 @@ tern.css("spinner", [[
 
 @keyframes tab-spinner-turn {
     from {
-        background-image: perimeter-gradient(6px, 0, transparent 0%, transparent 55%, var(--tab-spinner-color, #a4459a) 90%, var(--tab-spinner-color, #a4459a) 100%);
+        background-image: perimeter-gradient(6px, 0, transparent 0%, transparent 55%, var(--tab-spinner-color, var(--accent)) 90%, var(--tab-spinner-color, var(--accent)) 100%);
     }
     to {
-        background-image: perimeter-gradient(6px, 1, transparent 0%, transparent 55%, var(--tab-spinner-color, #a4459a) 90%, var(--tab-spinner-color, #a4459a) 100%);
+        background-image: perimeter-gradient(6px, 1, transparent 0%, transparent 55%, var(--tab-spinner-color, var(--accent)) 90%, var(--tab-spinner-color, var(--accent)) 100%);
     }
 }
 
