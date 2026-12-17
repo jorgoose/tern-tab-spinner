@@ -1,6 +1,6 @@
 # Tern Tab Spinner
 
-A small [Tern](https://stencil.so/tern) plugin that sends an accent-colored loading highlight around the rounded-square edge of a working tab's existing icon in the **native left sidebar**. The square stays still; only the highlight travels. Idle tabs keep their original icon without an outline.
+A small [Tern](https://stencil.so/tern) plugin that sends a loading highlight, aubergine `#a4459a` by default and configurable to any color, around the rounded-square edge of a working tab's existing icon in the **native left sidebar**. The square stays still; only the highlight travels. Idle tabs keep their original icon without an outline.
 
 ![Native sidebar tab: working above, idle below](docs/preview.png)
 
@@ -26,12 +26,28 @@ To update an installed copy:
 tern plugin install github.com/jorgoose/tern-tab-spinner --force
 ```
 
+## Custom color
+
+Set `--tab-spinner-color` on `:root` in a Tern CSS theme under `~/.config/tern/themes/<name>.css` (create the folder if needed), then select that theme in Settings → Appearance → Theme:
+
+```css
+:root {
+    --tab-spinner-color: #c084fc;
+}
+```
+
+When building on an existing omp theme such as `zinc`, start the CSS theme with `@import "zinc";` so the rest of the palette stays the same.
+
+To make the spinner follow the active Tern theme accent instead, set `--tab-spinner-color: var(--accent);`.
+
+Tern watches the themes folder and applies CSS-theme changes live; no plugin reinstall or Tern restart is needed.
+
 ## Behavior
 
 - A working tab gets a rounded-square outline, inset 3 px outside its icon, with a fading highlight that travels around the perimeter once per second. The outline scales with the interface font size.
 - The outline stays aligned with the icon; neither the square nor the icon rotates.
 - Clearing the working state removes the outline; the icon and tab layout stay intact.
-- The highlight uses Tern's `--accent` theme color.
+- The highlight defaults to aubergine `#a4459a` and reads the CSS custom property `--tab-spinner-color`.
 - With system reduced motion enabled, the highlight remains visible in a fixed position.
 - Horizontal tabs are intentionally unchanged.
 
